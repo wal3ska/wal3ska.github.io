@@ -7,7 +7,7 @@ const page=await browser.newPage({viewport:{width:1440,height:1000}});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await mkdir('tmp/qa',{recursive:true});
 const site=process.env.TEST_URL||'http://127.0.0.1:4173/bil214/';
-await page.goto(site);await page.getByRole('heading',{name:'Kodunu yaz. Çalıştır. Öğren.'}).waitFor();
+await page.goto(site);await page.getByRole('heading',{name:'Final çalışma alanı'}).waitFor();
 await page.screenshot({path:'tmp/qa/desktop.png',fullPage:true});
 console.log('PASS: initial page at /bil214/');
 const questions=JSON.parse(await readFile('data/questions.json','utf8'));
@@ -36,7 +36,7 @@ for(const [code,expected]of [
 console.log('PASS: Bash files, cwd, scalar, array and function persistence');
 const results=[];
 for(const q of questions){
-  if(q.mode==='prediction')continue;
+  if(q.mode==='prediction'||q.mode==='native')continue;
   const payload=q.language==='c'?{code:q.mode==='function'?q.prefix+solutions[q.id]+q.harness:solutions[q.id],tests:q.tests}:{type:'grade',code:solutions[q.id],tests:q.tests};
   const r=await page.evaluate(({kind,payload})=>window.workerRequest(kind,payload),{kind:q.language==='c'?'c':'bash',payload});
   if(r.compileError)throw Error(q.id+' compile error: '+r.stderr);
@@ -91,12 +91,13 @@ await page.locator('[data-tree="lab"][data-path="/home/ogrenci/deneme/b.txt"]').
 assert.equal(await page.locator('.cm-content').innerText(),'unsaved draft');
 console.log('PASS: editor/terminal synchronization, unsaved drafts and safe file creation');
 await page.getByRole('button',{name:'Kaynaklar',exact:true}).click();
+await page.locator('#resource-scope').selectOption('all');
 await page.locator('#resource-search').fill('pointer1.c');assert.equal(await page.locator('.resource-item').count(),1);
 await page.locator('.resource-item').click();await page.getByRole('button',{name:'Kapat',exact:true}).click();
 await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Sorular',exact:true}).click();
 await page.screenshot({path:'tmp/qa/mobile.png',fullPage:true});
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Mobile horizontal overflow');
-await page.getByRole('button',{name:'Soru menüsünü aç'}).click();assert.ok(await page.locator('.sidebar').isVisible());
+await page.getByRole('button',{name:'Soru listesi',exact:true}).click();assert.ok(await page.locator('.sidebar').isVisible());
 assert.deepEqual(errors,[]);
 await writeFile('tmp/qa/results.json',JSON.stringify({results,errors,passed:true},null,2));
 console.log('PASS: archive search and mobile layout. No page errors.');

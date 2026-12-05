@@ -6,9 +6,13 @@ Tamamen statiktir; GitHub Pages üzerinde sunucu veya API anahtarı olmadan çal
 
 ## İçerik
 
-- **100 görev, 223 test:** Lab 1–3, Exercises 1–5. Bunların 99'u kod çalıştırır;
-  bir görevde betiğin çıktısı tahmin edilir.
-- **25 PDF / 414 sayfa ve 189 kaynak dosyası:** bütün ders notları,
+- **Final varsayılan kapsam:** `214 Final.zip` içindeki 18 PDF; Lecture Notes
+  7–13 ve 15–20, Exercises 3–7. Konu haritasından ilgili notlara ve sorulara geçilir.
+  Finalde 43 otomatik testli C sorusu ve 12 Linux/POSIX görevi vardır.
+- **Toplam 133 görev, 355 otomatik kontrol:** 120 çalıştırılabilir C/Bash
+  görevi, bir çıktı tahmini, ayrıca 12 Linux görevi. Önceki 78 Bash sorusu
+  kapsam filtresinden açılır; mevcut taslaklar ve ilerleme korunur.
+- **33 PDF / 591 sayfa ve 189 kaynak dosyası:** bütün ders notları,
   alıştırmalar ve C/Bash/veri örnekleri içerikleriyle aranabilir.
 - **C editörü:** tarayıcıda gerçek Clang derlemesi, stdin, argv, derleme
   hataları, stdout, stderr ve çıkış kodu. Fonksiyon sorularına hazır test
@@ -18,8 +22,16 @@ Tamamen statiktir; GitHub Pages üzerinde sunucu veya API anahtarı olmadan çal
   borular, değişkenler, diziler ve fonksiyonlar.
 - **Doğru/yanlış değerlendirmesi:** test başına beklenen ve oluşan çıktı;
   dosya sorularında eksik, fazla veya farklı dosyalar.
-- **Cevap anahtarı:** her sorunun altındaki düğme, testlerden geçen örnek
-  çözümü açılır pencerede gösterir. Çözüm tek tıkla kopyalanabilir.
+- **Cevap anahtarı:** her sorunun altındaki düğme örnek çözümü açılır
+  pencerede gösterir. Çözüm tek tıkla kopyalanabilir. Tarayıcı soruları WASM,
+  POSIX referansları ise gerçek Ubuntu/GCC testleriyle doğrulanır.
+- **Linux/POSIX çalışma modu:** Exercises 7’nin 1–8 ve 9a–9d görevlerinde
+  kod yazılır, `cozum.c` indirilir, Linux/WSL derleme komutları ve kişisel
+  deneme listesi gösterilir. Bu görevler tarayıcıda çalıştırılmaz, otomatik
+  doğru/yanlış veya testleri geçmiş ilerleme kaydı üretilmez.
+- **Geniş editör:** ekranı dolduran iki panel; sürüklenebilir ve klavyeyle
+  ayarlanabilir ayraç, açılır soru listesi, editörü büyütme, küçültülebilen
+  sonuç paneli ve mobilde soru/kod sekmeleri. Panel genişliği kaydedilir.
 - **Kalıcı çalışma alanı:** taslaklar ve ilerleme localStorage'da, Bash
   dosyaları IndexedDB'de tutulur. JSON yedek dışa/içe aktarma vardır.
 - Masaüstü ve mobil düzen, CodeMirror editörü, Ctrl+Enter çalıştırma,
@@ -132,6 +144,7 @@ eşitlenmez; tarayıcı verileri silinirse indirilen yedek kullanılabilir.
 
 ```sh
 npm test
+npm run test:linux  # Linux / WSL, GCC ve Python 3 gerekir
 npm run content
 npm run build
 npm run package
@@ -150,11 +163,23 @@ modül yolunu, `TEST_BROWSER` Chromium/Chrome yolunu, `TEST_URL` site adresini
 değiştirir. Test boş bir headless profil kullanır. Görüntüler: `tmp/qa/`.
 `node tests/workspace.browser.mjs` ayrıca yedekleme, sıfırlama, içe aktarma,
 C sonsuz döngü sınırı ve sonrasında yeniden çalıştırmayı doğrular.
+`npm run test:final`, final filtreleri, yeni C cevapları, panel ayarı, Linux
+dosya indirme/kişisel kontrol kaydı, koyu tema ve mobil editörü doğrular.
 
-Son doğrulama: 99 çalıştırılabilir görevin 222 testi tarayıcıda geçti;
-çıktı tahminiyle 223 kontrol vardır. Doğru/yanlış ekranları, Türkçe stdin/
+İçerikte 120 çalıştırılabilir görev için 354 test; çıktı tahminiyle toplam
+355 otomatik kontrol vardır. Doğru/yanlış ekranları, Türkçe stdin/
 çıktı, C hataları, dosya işlemleri, değişken/dizi/fonksiyon devamlılığı,
 yenileme sonrası kayıtlar, kaynak araması ve 390 px mobil düzen kontrol edildi.
+Exercises 6 testleri matris boyutlarını, DLL’nin iki yönlü bağlantılarını,
+dairesel liste çevrimini, BST parent/depth alanlarını ve senaryolardaki
+malloc/free dengesini kontrol eder. Bütün bellek hatalarını veya algoritma
+karmaşıklığını kanıtlamaz. Linux testleri 12 cevabı derler; sinyaller,
+çıkış kodları, pipe aktarımı, çocukların toplanması, matris sonuçları ve
+istenen thread sayılarını gerçek süreçlerle sınar.
+
+Final ZIP’inde Lecture 14, Worksheet_C2.pdf ve Worksheet_C3.pdf bulunmaz.
+Bu yüzden bu belgelerin içeriği uydurulmamıştır; Exercises 6/7’deki izinli
+kütüphane işlevleri için hocanın ek belgeleri ayrıca kontrol edilmelidir.
 
 Kısıtlı Windows ortamında esbuild üst dizinleri okuyamıyorsa PowerShell'de
 `$env:BIL214_SANDBOX_BUILD='1'` proje içi modül çözücüsünü etkinleştirir.

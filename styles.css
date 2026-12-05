@@ -51,3 +51,131 @@ dialog{background:var(--surface)}
 .answer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
 dialog .answer-code{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;max-height:48vh;line-height:1.8}
 .answer-code code{font:inherit;color:inherit;background:transparent;padding:0}
+
+/* Final workspace: two working panes, a retractable question list, more code. */
+body{font-size:16px}
+.topbar{height:60px;padding:0 18px;gap:24px}
+.brand{min-width:160px;gap:9px}.brand-mark{width:32px;height:32px;border-radius:7px;font-size:14px}
+.brand strong{font-size:16px}.brand small{font-size:12px}.topnav{gap:3px}.topnav button{font-size:14px;padding:0 12px}
+.top-actions{gap:2px}.small{font-size:14px}.top-actions .small{font-size:13px}
+.app-layout{height:calc(100dvh - 60px);min-height:0;padding-top:0}
+.main{padding:10px 12px;overflow:hidden;min-height:0}
+.compact-heading{margin:0 0 9px;min-height:36px;gap:8px;flex-shrink:0}
+.workspace-location{display:flex;align-items:center;gap:15px;min-width:0}
+.workspace-location h1{font-size:14px;font-weight:600;letter-spacing:0;white-space:nowrap}
+.set-context,.question-position{font-size:13px;color:var(--muted);white-space:nowrap}
+.heading-right{gap:3px}.question-position{padding-right:6px;font-variant-numeric:tabular-nums}
+.workspace{gap:10px;min-height:0}
+.question-workspace{grid-template-columns:minmax(280px,var(--problem-width,34%)) 12px minmax(0,1fr);gap:0}
+.problem-panel,.editor-panel,.output-panel{border-radius:8px}
+.problem-panel{min-width:0;max-height:none}
+.panel-top{height:43px;padding:0 17px}.panel-top h2{font-size:14px}.count-label{font-size:13px}
+.problem-body{padding:24px;min-height:0;overflow:auto}.problem-title{font-size:26px;line-height:1.3;margin:19px 0 17px}
+.problem-description{font-size:16px;line-height:1.8;margin-bottom:17px}
+.problem-meta{display:flex;align-items:center;gap:9px}.language-badge,.scope-badge{font-size:12px}
+.scope-badge{color:var(--muted)}.source-link{font-size:13px;overflow-wrap:anywhere;white-space:normal}
+.problem-body h3{font-size:15px}.problem-body details{margin-top:20px}.problem-body summary{font-size:14px}
+.problem-body details p{font-size:14px}.problem-body pre{font-size:14px}.example-box .label{font-size:13px}
+.question-rules .note{font-size:13px;line-height:1.7}.answer-access{margin-top:24px}.answer-access button{font-size:14px}
+.answer-description,.answer-question{font-size:14px}dialog .answer-code{font-size:14px;line-height:1.6}
+.workspace-right{gap:8px;min-height:0;min-width:0}
+.editor-panel{min-height:0;flex:1}.editor-header{height:44px;flex-shrink:0;background:var(--surface-alt);padding:0 13px}
+.filename{min-width:0;font-size:14px}.filename span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.editor-tools,.output-tools{display:flex;align-items:center;gap:10px}.runtime-label{font-size:13px;color:var(--muted);white-space:nowrap}
+.saved-label{font-size:12px;white-space:nowrap}.editor{min-height:80px}.cm-editor{font-size:16px;line-height:1.6}
+.cm-scroller{font-family:var(--mono)}.cm-content{padding-top:15px!important;padding-bottom:60px!important}
+.cm-line{padding-left:8px!important}.cm-gutters{font-size:13px}.editor-footer{padding:10px 12px;flex-shrink:0;gap:6px}
+.editor-footer .shortcut{font-size:12px}.run-actions{gap:8px}.run-actions button{font-size:14px}
+.input-details{flex-shrink:0;border-top:1px solid var(--line);background:var(--surface-alt)}
+.input-details>summary{padding:9px 14px;font-size:13px;color:var(--muted);list-style-position:inside}
+.input-details[open]>summary{margin-bottom:0}.input-panel{border-top:0;padding:0 14px 12px}
+.input-panel label{font-size:13px}.input-panel label .muted{font-size:12px;font-weight:400}.input-panel input,.input-panel textarea{font-size:14px}
+.function-input{grid-template-columns:1fr}.function-input select{font-size:14px;padding:6px}
+.output-panel{height:clamp(160px,24vh,250px);min-height:0;max-height:none;flex-shrink:0}
+.output-panel.is-collapsed{height:44px}.output-panel.is-collapsed .output-header{border-bottom:0}
+.output-panel.is-collapsed [data-action="toggle-output"] svg{transform:rotate(180deg)}
+.output-header{padding:0 12px;height:44px;min-height:44px;flex-shrink:0}.output-tabs button,.output-tabs strong{font-size:14px}
+.output-status{font-size:12px}.output-body{padding:16px 18px}.output-body pre{font-size:14px}.output-empty{min-height:0;padding:5px 0;font-size:14px}
+.output-tabs>strong{align-self:center}
+.output-empty p{font-size:14px}.output-empty svg{width:24px;height:24px}.result-banner small,.test-result summary{font-size:13px}
+.panel-resizer{display:grid;place-items:center;cursor:col-resize;touch-action:none;outline-offset:-3px}
+.panel-resizer span{width:3px;height:40px;border-radius:4px;background:var(--line)}
+.panel-resizer:hover span,.panel-resizer:focus-visible span{background:var(--blue)}
+.resizing,.resizing *{cursor:col-resize!important;user-select:none!important}
+.editor-focus .question-workspace{grid-template-columns:1fr}.editor-focus .problem-panel,.editor-focus .panel-resizer{display:none}
+.editor-focus .lab-layout{grid-template-columns:1fr}.editor-focus .lab-explorer{display:none}
+.sidebar{display:none;position:fixed;top:60px;bottom:0;left:0;height:auto;width:330px;z-index:31;border-right:1px solid var(--line);box-shadow:10px 0 30px var(--sidebar-shadow)}
+.sidebar.open{display:flex}.sidebar-top{padding:16px 16px 12px}.sidebar-heading{margin-bottom:10px}.sidebar-heading strong{font-size:17px}
+.scope-label{display:block;font-size:13px;margin-bottom:7px}.sidebar select{width:100%;font-size:14px;padding:9px;margin-bottom:10px}
+.sidebar .searchbox{margin-bottom:10px}.searchbox input{font-size:14px}.searchbox svg{top:12px}
+.sidebar .filters{margin-top:0}.filters button,.question-filter-state{font-size:13px}.question-filter-state{padding:8px}
+.set-label{font-size:13px}.question-link{font-size:14px;padding:11px 10px}.question-link .q-marker{font-size:12px;min-width:24px}
+.question-link small{display:block;font-size:12px;color:var(--muted);margin-top:3px}.sidebar-footer{padding:15px 18px}
+.progress-label{font-size:13px}.drawer-note{font-size:12px;color:var(--muted);margin:9px 0 0;line-height:1.5}
+.drawer-backdrop{position:fixed;inset:60px 0 0;z-index:30;background:var(--overlay);border:0;border-radius:0;padding:0}
+.drawer-backdrop:hover{background:var(--overlay)}
+.mobile-workspace-tabs{display:none}.runtime-note{padding:15px;background:var(--blue-tint);border:1px solid var(--blue-border);border-radius:6px;margin-top:22px}
+.runtime-note strong{font-size:14px}.runtime-note p{font-size:14px;margin:6px 0 0;line-height:1.65}
+.native-guide{font-size:14px;max-width:900px}.native-guide p{line-height:1.7}.native-guide h3{font-size:15px;margin-top:22px}
+.native-guide .linux-command{padding:13px;background:var(--surface-inset);border:1px solid var(--line);border-radius:5px;font:14px/1.8 var(--mono);overflow:auto;white-space:pre}
+.native-guide .note{font-size:13px}.native-checks{display:flex;flex-direction:column;gap:12px;padding-bottom:10px}
+.native-checks label{display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:400;line-height:1.6;color:var(--ink)}
+.native-checks input{margin:4px 0 0;accent-color:var(--blue);width:16px;height:16px;flex-shrink:0}
+.lab-layout{grid-template-columns:260px minmax(0,1fr)}.lab-layout .workspace-right{min-height:0}.lab-explorer{max-height:none;min-height:0}
+.lab-top p{font-size:14px}.lab-top select{font-size:14px}.tree-row{font-size:13px}.terminal-body{font-size:14px}
+.terminal-panel{height:clamp(180px,28vh,320px);max-height:none}.terminal-input input{font-size:14px}.statusbar{font-size:12px;flex-shrink:0}
+#app[data-view="resources"] .main,#app[data-view="curriculum"] .main{overflow:auto;padding:30px 36px}
+.resource-page,.curriculum-page{max-width:1280px;width:100%;margin:0 auto}
+.resource-intro{font-size:16px;max-width:85ch}.resource-controls select,.resource-controls input{font-size:14px}
+.resource-count{font-size:13px;color:var(--muted)}.resource-item strong{font-size:16px}.resource-item small{font-size:13px}
+.curriculum-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:22px}
+.curriculum-heading h1{font-size:30px;margin:0 0 8px}.curriculum-heading p{font-size:16px;margin:0;color:var(--muted)}
+.curriculum-summary{display:flex;gap:28px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:0 0 22px;margin-bottom:20px;font-size:14px;color:var(--muted)}
+.curriculum-summary strong{font-size:20px;color:var(--ink);padding-right:5px}.curriculum-note{font-size:15px;max-width:90ch;color:var(--muted)}
+.topic-list{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:25px}
+.topic-row{display:flex;gap:35px;justify-content:space-between;align-items:center;padding:24px;border-bottom:1px solid var(--line)}
+.topic-row:last-child{border-bottom:0}.topic-description{max-width:78ch}.topic-description h2{font-size:20px;margin-bottom:9px}
+.topic-description p{font-size:15px;color:var(--muted);margin-bottom:13px;line-height:1.7}.topic-sources{display:flex;gap:6px;flex-wrap:wrap}
+.topic-sources button{color:var(--blue);padding:5px 8px}.topic-action{display:flex;align-items:flex-end;flex-direction:column;gap:12px;flex-shrink:0}
+.topic-action span{font-size:13px;color:var(--muted)}.topic-action button{font-size:14px}.curriculum-footnote{margin-top:23px;font-size:13px;line-height:1.8}
+@media(min-width:901px) and (max-width:1200px){
+ .topbar{gap:14px;padding:0 12px}.brand{min-width:100px}.brand small{display:none}.topnav button{font-size:13px;padding:0 9px}
+ .question-workspace{grid-template-columns:minmax(270px,var(--problem-width,34%)) 10px minmax(0,1fr)}
+ .problem-body{padding:19px}.problem-title{font-size:23px}.set-context,.saved-label{display:none}
+ .editor-footer .shortcut{display:none}.editor-footer{justify-content:flex-end}.output-status{display:none}
+}
+@media(max-width:900px){
+ .topbar{height:60px;padding:0 12px;gap:10px;flex-wrap:nowrap}.brand{min-width:0;margin-right:auto}.brand small{display:none}
+ .top-actions .backup-label{display:none}.topnav{order:3;width:100%;height:44px;position:absolute;top:60px;left:0;border-bottom:1px solid var(--line);background:var(--surface);z-index:2;justify-content:center}
+ .topnav button{flex:1;padding:0 6px;font-size:13px;max-width:220px}.topnav button svg{display:none}
+ .app-layout{height:calc(100dvh - 104px);min-height:0;margin-top:44px;padding-top:0}
+ .main{padding:8px;overflow:hidden}.workspace-heading{margin-bottom:8px}.workspace-heading h1{font-size:19px}
+ .workspace-location{gap:8px}.workspace-location h1,.set-context{display:none}.workspace-location button{font-size:13px}
+ .heading-right button{padding:7px}.question-position{font-size:12px}.question-workspace{display:flex;flex:1;min-height:0}
+ .mobile-workspace-tabs{display:flex;gap:0;margin:0 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:6px;flex-shrink:0;overflow:hidden}
+ .mobile-workspace-tabs button{flex:1;border:0;background:transparent;border-radius:0;font-size:14px;padding:9px}
+ .mobile-workspace-tabs button[aria-pressed="true"]{background:var(--blue-tint);color:var(--blue)}
+ .question-workspace>.problem-panel,.question-workspace>.workspace-right{width:100%;flex:1;min-height:0}
+ .panel-resizer{display:none}.question-workspace>.workspace-right{display:none}
+ #app[data-mobile-panel="code"] .question-workspace>.workspace-right{display:flex}
+ #app[data-mobile-panel="code"] .question-workspace>.problem-panel{display:none}
+ #app[data-mobile-panel="problem"] .question-workspace>.problem-panel{display:flex}
+ .problem-body{padding:22px;overflow:auto}.problem-body .example-box{display:block}.problem-panel .panel-top{height:42px}
+ .problem-description{font-size:16px}.problem-title{font-size:25px}.workspace-right{min-height:0}.editor{min-height:70px}
+ .editor-tools{gap:5px}.saved-label{display:none}.filename{font-size:13px}.runtime-label{font-size:12px}.cm-editor{font-size:15px}
+ .editor-footer{padding:8px}.editor-footer .shortcut{display:none}.run-actions{width:100%;justify-content:flex-end;gap:6px}.run-actions button{font-size:13px;padding:8px 10px}
+ .output-panel{height:clamp(145px,23dvh,210px);min-height:0;max-height:none}.output-panel.is-collapsed{height:44px}
+ .output-tabs button,.output-tabs strong{font-size:13px;padding-left:6px;padding-right:6px}.output-status{display:none}.output-header{padding:0 8px}
+ .sidebar{top:104px;width:min(330px,90vw)}.drawer-backdrop{top:104px}.input-panel{gap:8px}.input-panel label{font-size:12px}
+ #app[data-view="lab"] .main{overflow:auto}.lab-layout{display:flex;flex-direction:column;min-height:900px;flex:initial}
+ .lab-explorer{height:230px;min-height:230px;max-height:230px}.lab-layout .workspace-right{min-height:660px}
+ .lab-layout .editor{min-height:270px}.terminal-panel{height:240px}.lab-top p{font-size:13px}.statusbar span:last-child{display:none}
+ .editor-focus .lab-layout{min-height:680px}.editor-focus .lab-explorer{display:none}
+ #app[data-view="resources"] .main,#app[data-view="curriculum"] .main{padding:24px 16px}
+ .resource-controls{flex-wrap:wrap;flex-direction:row;gap:9px}.resource-controls .searchbox{flex-basis:100%;order:-1}
+ .resource-controls select{flex:1;min-width:0;font-size:13px}.resource-list{grid-template-columns:1fr}.resource-intro{font-size:15px}
+ .curriculum-heading{align-items:flex-start;flex-direction:column}.curriculum-heading h1{font-size:27px}.curriculum-summary{gap:16px;font-size:13px}
+ .topic-row{padding:20px;gap:18px;flex-direction:column;align-items:flex-start}.topic-action{flex-direction:row;align-items:center;width:100%;justify-content:space-between}
+ .topic-description h2{font-size:20px}.topic-description p{font-size:15px}.curriculum-footnote{font-size:13px}
+}
+@media(max-height:680px) and (min-width:901px){.output-panel{height:145px}.output-panel.is-collapsed{height:44px}.problem-body{padding:18px}.compact-heading{margin-bottom:6px}}

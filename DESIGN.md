@@ -31,3 +31,26 @@ penceresinde açar. Çözümler ilk görünümde kapalıdır. Pencere soru kimli
 testlerden geçen örnek çözümü ve kopyalama düğmesini gösterir. Mevcut yazı,
 mavi vurgu ve açık/koyu tema renkleri kullanılır; kod alanı mobilde kaydırılır.
 Öğrencinin editördeki taslağı ve ilerlemesi bu görünümden etkilenmez.
+
+## Final çalışma alanı
+
+Final arşivi varsayılan kapsamdır: Exercises 3–7 ve Lecture Notes 7–13,
+15–20. Önceki dönem soruları ve Bash laboratuvarı erişilebilir kalır.
+Final konu haritası doğrudan ilgili notlara ve soru gruplarına gider.
+
+Mevcut beyaz / kobalt ve lacivert koyu palet korunur: #ffffff, #edf1f7,
+#25324b, #3558d4, #101725, #182235. Segoe UI açıklama ve başlıklarda;
+Consolas kodda, en az 15 px. Büyük slogan alanı kaldırılır; kazanılan alan
+editöre verilir. Metin sola hizalı, kod satırları yatay kaydırılabilir.
+
+    Soru listesi düğmesi | Final / tüm sorular | Önceki / sonraki
+    Soru ve örnekler     │        Geniş kod editörü
+    bağımsız kaydırma    │        giriş / çalıştır / kontrol et
+                        │        Açılır çıktı ve test paneli
+
+Soru listesi varsayılan olarak kapalı bir çekmece; iki ana panelin genişliği
+sürüklenebilir ve klavyeyle ayarlanabilir. Kod alanı ekranın yaklaşık üçte
+ikisini alır. Editörü büyüt düğmesi ve küçültülebilen çıktı paneli uzun
+çözümlere alan açar. Mobilde soru / kod sekmeleri kaydırma yükünü azaltır.
+Görsel inceleme: LeetCode referansına uygun araç yoğunluğu tercih edildi;
+tanıtım başlığı ve üç sürekli sütun, kod yazma alanını daralttığı için çıkarıldı.
